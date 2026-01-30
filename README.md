@@ -164,3 +164,4 @@ http://localhost:8080/swagger-ui.html
 - Seat arrays are stored as JSON strings for flexibility
 - The system automatically initializes schedules on-demand during search operations
 - All services use `@Transactional` for data consistency
+"# project6" 
