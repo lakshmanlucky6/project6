@@ -1,0 +1,59 @@
+@if (!context) {
+  <p>Loading...</p>
+} @else if (success && confirmedBooking) {
+  <div class="confirm">
+    <h2>Booking Confirmed</h2>
+    <div class="summary">
+      <p><strong>Booking ID:</strong> {{ confirmedBooking.bookingId }}</p>
+      <p><strong>Train:</strong> {{ confirmedBooking.train?.trainName || context.train.trainName }} ({{ confirmedBooking.train?.trainNumber || context.train.trainNumber }})</p>
+      <p><strong>Date:</strong> {{ context.travelDate }}</p>
+      <p><strong>Class:</strong> {{ context.coachType }}</p>
+      <p><strong>Passengers:</strong></p>
+      <ul>
+        @for (p of confirmedBooking.passengers; track p.name) {
+          <li>{{ p.name }} - Seat {{ p.seatNumber }}</li>
+        }
+      </ul>
+    </div>
+    <div class="actions">
+      <a routerLink="/search" class="btn">Search More Trains</a>
+      <a routerLink="/history" class="btn">View My Bookings</a>
+    </div>
+  </div>
+} @else {
+  <div class="booking-form">
+    <h1>Ticket Booking</h1>
+    <div class="summary-bar">
+      <span>{{ context.train.trainName }} ({{ context.train.trainNumber }})</span>
+      <span>{{ context.travelDate }}</span>
+      <span>{{ context.coachType }}</span>
+      <span>₹{{ totalCost }} total</span>
+    </div>
+    @if (error) {
+      <div class="error">{{ error }}</div>
+    }
+    <div class="field">
+      <label>Number of Passengers (max 10)</label>
+      <input type="number" min="1" max="10" [(ngModel)]="passengerCount" (ngModelChange)="updatePassengerCount()">
+    </div>
+    <div class="passengers">
+      <h3>Passenger Details</h3>
+      @for (p of passengers; track $index) {
+        <div class="passenger-row">
+          <input [(ngModel)]="p.name" placeholder="Name" name="name{{$index}}">
+          <input type="number" [(ngModel)]="p.age" placeholder="Age" name="age{{$index}}" min="1" max="120">
+          <select [(ngModel)]="p.gender" name="gender{{$index}}">
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+            <option value="NON_BINARY">Non-Binary</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      }
+    </div>
+    <div class="actions">
+      <button (click)="backToSearch()" type="button" class="btn-outline">Back to Search</button>
+      <button (click)="submit()" [disabled]="loading">{{ loading ? 'Booking...' : 'Confirm Booking' }}</button>
+    </div>
+  </div>
+}

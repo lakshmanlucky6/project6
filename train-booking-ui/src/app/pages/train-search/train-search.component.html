@@ -1,0 +1,73 @@
+<div class="search-page">
+  <h1>Train Search & Seat Availability</h1>
+  <div class="search-form">
+    <div class="row">
+      <div class="field">
+        <label>Origin</label>
+        <input [(ngModel)]="origin" placeholder="Origin station">
+      </div>
+      <div class="field">
+        <label>Destination</label>
+        <input [(ngModel)]="destination" placeholder="Destination station">
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="date">
+      </div>
+    </div>
+    <button (click)="search()" [disabled]="loading">{{ loading ? 'Searching...' : 'Search' }}</button>
+  </div>
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+  @if (results.length > 0) {
+    <div class="results">
+      <h2>Available Trains</h2>
+      @for (s of results; track s.scheduleId) {
+        <div class="train-card">
+          <div class="train-header" (click)="toggleExpand(s.scheduleId)">
+            <div>
+              <strong>{{ s.train.trainName }}</strong> ({{ s.train.trainNumber }})
+            </div>
+            <div>{{ s.train.origin }} → {{ s.train.destination }}</div>
+            <span class="expand">{{ expandedId === s.scheduleId ? '▼' : '▶' }}</span>
+          </div>
+          @if (expandedId === s.scheduleId) {
+            <div class="train-details">
+              <div class="classes">
+                @if (countAvailable(s.seatsAC1) > 0) {
+                  <div class="class-row">
+                    <span>1A: {{ countAvailable(s.seatsAC1) }} seats</span>
+                    <span>₹{{ s.train.priceAC1 }}/seat</span>
+                    <button (click)="book(s, 'FIRST_AC')">Book</button>
+                  </div>
+                }
+                @if (countAvailable(s.seatsAC2) > 0) {
+                  <div class="class-row">
+                    <span>2A: {{ countAvailable(s.seatsAC2) }} seats</span>
+                    <span>₹{{ s.train.priceAC2 }}/seat</span>
+                    <button (click)="book(s, 'SECOND_AC')">Book</button>
+                  </div>
+                }
+                @if (countAvailable(s.seatsSleeper) > 0) {
+                  <div class="class-row">
+                    <span>SL: {{ countAvailable(s.seatsSleeper) }} seats</span>
+                    <span>₹{{ s.train.priceSleeper }}/seat</span>
+                    <button (click)="book(s, 'SLEEPER')">Book</button>
+                  </div>
+                }
+                @if (countAvailable(s.seatsGeneral) > 0) {
+                  <div class="class-row">
+                    <span>GN: {{ countAvailable(s.seatsGeneral) }} seats</span>
+                    <span>₹{{ s.train.priceGeneral }}/seat</span>
+                    <button (click)="book(s, 'GENERAL')">Book</button>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

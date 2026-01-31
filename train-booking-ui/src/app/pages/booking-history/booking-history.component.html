@@ -1,0 +1,43 @@
+<div class="history-page">
+  <h1>My Bookings</h1>
+  <div class="filters">
+    <div class="filter-row">
+      <input [(ngModel)]="filterTrain" placeholder="Train name/number">
+      <input type="date" [(ngModel)]="filterDate">
+      <select [(ngModel)]="filterStatus">
+        <option value="">All status</option>
+        <option value="CONFIRMED">Confirmed</option>
+        <option value="CANCELLED">Cancelled</option>
+        <option value="PENDING">Pending</option>
+      </select>
+      <button (click)="resetFilters()" class="btn-outline">Reset</button>
+    </div>
+  </div>
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+  @if (loading) {
+    <p>Loading...</p>
+  } @else if (filteredBookings.length === 0) {
+    <p class="empty">No bookings found.</p>
+  } @else {
+    <div class="booking-list">
+      @for (b of filteredBookings; track b.bookingId) {
+        <div class="booking-card" [class.cancelled]="b.status === 'CANCELLED'">
+          <div class="card-header">
+            <span class="id">#{{ b.bookingId }}</span>
+            <span class="status">{{ b.status }}</span>
+          </div>
+          <div class="card-body">
+            <p><strong>{{ b.train?.trainName || 'Train' }}</strong> ({{ b.train?.trainNumber }})</p>
+            <p>Date: {{ b.travelDate }} | Class: {{ b.coachType }}</p>
+            <p>Passengers: {{ getPassengerNames(b.passengers) }}</p>
+          </div>
+          @if (b.status === 'CONFIRMED') {
+            <button (click)="cancel(b.bookingId)" class="cancel-btn">Cancel</button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

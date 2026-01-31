@@ -1,0 +1,13 @@
+<div class="home">
+  <h1>Train Booking System</h1>
+  <p>Search for trains, book tickets, and manage your bookings.</p>
+  <div class="actions">
+    <a routerLink="/search" class="btn">Search Trains</a>
+    @if (auth.currentUser) {
+      <a routerLink="/history" class="btn">My Bookings</a>
+    } @else {
+      <a routerLink="/login" class="btn">Login</a>
+      <a routerLink="/register" class="btn">Register</a>
+    }
+  </div>
+</div>
